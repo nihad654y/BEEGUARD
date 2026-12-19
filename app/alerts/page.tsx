@@ -1,0 +1,6 @@
+ "use client";
+import { CheckCircle2, CircleAlert } from "lucide-react";
+import Topbar from "@/components/Topbar";
+import StatusBadge from "@/components/StatusBadge";
+import { useHives } from "@/context/HiveContext";
+export default function AlertsPage(){const {alerts,resolveAlert}=useHives();return <><Topbar title="Alerts" subtitle="Review potential issues and mark items once checked."/><div className="space-y-3">{alerts.map(a=><div key={a.id} className="panel flex flex-col gap-4 p-5 sm:flex-row sm:items-start sm:justify-between"><div className="flex gap-3"><div className="mt-1 text-amber-600"><CircleAlert size={19}/></div><div><div className="mb-2 flex flex-wrap items-center gap-2"><h2 className="font-bold text-slate-800">{a.title}</h2><StatusBadge status={a.severity}/>{a.resolved&&<span className="text-xs text-emerald-700">Resolved</span>}</div><p className="text-sm text-slate-500">{a.detail}</p><p className="mt-2 text-xs text-slate-400">{a.hiveName} · {a.time}</p></div></div>{!a.resolved&&<button className="btn-light shrink-0" onClick={()=>resolveAlert(a.id)}><CheckCircle2 size={15}/> Mark reviewed</button>}</div>)}</div></>;}
